@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Del Basito — Restaurante & Pizzaria Premium · Luanda</title>
+<meta name="description" content="Del Basito — Pizzas artesanais, burgers, parmegiana, massas e muito mais. Delivery em Luanda. Tel: 940 232 123">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700;900&family=Barlow:wght@300;400;500&family=Playfair+Display:ital,wght@1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #080808;
+  --black2: #0e0e0e;
+  --red: #C41010;
+  --red2: #9B0D0D;
+  --red-glow: rgba(196,16,16,0.22);
+  --gold: #D4A832;
+  --gold2: #F0C84A;
+  --gold-dim: rgba(212,168,50,0.15);
+  --white: #F5F0E8;
+  --white-dim: rgba(245,240,232,0.55);
+  --white-faint: rgba(245,240,232,0.05);
+  --border: rgba(245,240,232,0.07);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--black);
+  color:var(--white);
+  font-family:'Barlow',sans-serif;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* CURSOR */
+#cur{position:fixed;width:8px;height:8px;background:var(--red);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .25s,height .25s;}
+#cur-r{position:fixed;width:32px;height:32px;border:1px solid rgba(196,16,16,0.45);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left .15s ease,top .15s ease,width .3s,height .3s;}
+
+/* NOISE */
+body::after{content:'';position:fixed;inset:0;z-index:9990;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");pointer-events:none;opacity:.5;}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:26px 64px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:background .45s,padding .35s,border-color .45s;
+  border-bottom:1px solid transparent;
+}
+nav.s{
+  background:rgba(8,8,8,0.94);
+  backdrop-filter:blur(18px);
+  padding:14px 64px;
+  border-color:rgba(196,16,16,0.12);
+}
+.logo{display:flex;align-items:center;gap:14px;text-decoration:none;}
+.logo-circle{
+  width:48px;height:48px;border-radius:50%;
+  background:var(--white);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  font-family:'Bebas Neue',sans-serif;font-size:9px;letter-spacing:2px;
+  color:var(--black);line-height:1;text-align:center;padding:4px;
+  box-shadow:0 0 0 2px var(--gold),0 0 20px rgba(212,168,50,0.2);
+  transition:box-shadow .3s;
+}
+nav.s .logo-circle{width:40px;height:40px;font-size:8px;}
+.logo:hover .logo-circle{box-shadow:0 0 0 2px var(--gold),0 0 35px rgba(212,168,50,0.4);}
+.logo-text{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:5px;color:var(--white);}
+.logo-text span{color:var(--red);}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:12px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--white-dim);text-decoration:none;
+  transition:color .3s;
+}
+.nav-links a:hover{color:var(--white);}
+.nav-cta{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:12px;letter-spacing:3px;text-transform:uppercase;
+  background:var(--red);color:var(--white);
+  border:none;padding:12px 26px;
+  cursor:none;text-decoration:none;
+  clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
+  transition:background .3s,box-shadow .35s;
+  white-space:nowrap;
+}
+.nav-cta:hover{background:#D41515;box-shadow:0 0 28px rgba(196,16,16,0.45);}
+
+/* HERO */
+#hero{
+  position:relative;min-height:100vh;
+  display:flex;align-items:center;
+  overflow:hidden;
+}
+.hero-bg-layer{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 55% 70% at 75% 55%,rgba(196,16,16,0.11) 0%,transparent 65%),
+    radial-gradient(ellipse 35% 50% at 20% 30%,rgba(212,168,50,0.05) 0%,transparent 50%),
+    var(--black);
+}
+.hero-grid-layer{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(196,16,16,0.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(196,16,16,0.035) 1px,transparent 1px);
+  background-size:72px 72px;
+  animation:gridScroll 25s linear infinite;
+}
+@keyframes gridScroll{from{transform:translateY(0);}to{transform:translateY(72px);}}
+
+/* Right side visual panel */
+.hero-panel{
+  position:absolute;right:0;top:0;bottom:0;width:48%;
+  overflow:hidden;
+}
+.hero-panel::before{
+  content:'';position:absolute;inset:0;z-index:2;
+  background:linear-gradient(90deg,var(--black) 0%,rgba(8,8,8,.5) 35%,transparent 100%);
+}
+.hero-panel-inner{
+  width:100%;height:100%;
+  background:
+    linear-gradient(160deg,rgba(196,16,16,0.18) 0%,rgba(8,8,8,.7) 45%,rgba(212,168,50,0.08) 100%);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+/* Circular logo watermark */
+.hero-watermark{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:220px;color:rgba(245,240,232,0.025);
+  letter-spacing:10px;position:absolute;
+  animation:slowRotate 60s linear infinite;
+  user-select:none;
+}
+@keyframes slowRotate{from{transform:rotate(0);}to{transform:rotate(360deg);}}
+.hero-dish{
+  width:380px;height:380px;border-radius:50%;
+  background:radial-gradient(circle at 40% 40%,rgba(212,168,50,0.25) 0%,rgba(196,16,16,0.2) 40%,rgba(8,8,8,.6) 70%);
+  border:1px solid rgba(212,168,50,0.12);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;z-index:3;
+  animation:dishFloat 6s ease-in-out infinite;
+  box-shadow:0 0 80px rgba(196,16,16,0.15),0 0 160px rgba(196,16,16,0.06);
+}
+@keyframes dishFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-16px);}}
+.hero-dish-inner{
+  width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,rgba(212,87,10,0.35) 0%,rgba(196,16,16,0.25) 35%,rgba(8,8,8,.7) 65%);
+  border:1px solid rgba(212,168,50,0.08);
+}
+
+.hero-content{
+  position:relative;z-index:10;
+  max-width:1400px;width:100%;margin:0 auto;
+  padding:0 64px;
+  display:grid;grid-template-columns:1fr 1fr;
+  padding-top:100px;
+}
+.hero-left{display:flex;flex-direction:column;justify-content:center;min-height:100vh;}
+
+.hero-tag{
+  display:inline-flex;align-items:center;gap:12px;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:11px;letter-spacing:6px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:28px;
+  opacity:0;animation:fadeUp .8s .2s forwards;
+}
+.hero-tag::before,.hero-tag::after{content:'';width:36px;height:1px;}
+.hero-tag::before{background:linear-gradient(90deg,transparent,var(--gold));}
+.hero-tag::after{background:linear-gradient(90deg,var(--gold),transparent);}
+
+.hero-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(68px,9.5vw,128px);
+  line-height:.9;letter-spacing:1px;
+  color:var(--white);margin-bottom:28px;
+  opacity:0;animation:fadeUp .9s .4s forwards;
+}
+.hero-title .red{color:var(--red);text-shadow:0 0 50px rgba(196,16,16,0.5);}
+.hero-title .stroke{-webkit-text-stroke:1.5px rgba(245,240,232,0.4);color:transparent;}
+.hero-title .gold{color:var(--gold);}
+
+.hero-sub{
+  font-size:16px;font-weight:300;line-height:1.75;
+  color:var(--white-dim);max-width:400px;
+  margin-bottom:44px;
+  opacity:0;animation:fadeUp .9s .6s forwards;
+}
+.hero-actions{
+  display:flex;align-items:center;gap:20px;flex-wrap:wrap;
+  opacity:0;animation:fadeUp .9s .8s forwards;
+}
+.btn-r{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:12px;letter-spacing:3px;text-transform:uppercase;
+  background:var(--red);color:var(--white);
+  border:none;padding:17px 38px;cursor:none;
+  text-decoration:none;display:inline-block;
+  clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);
+  transition:background .3s,box-shadow .35s,transform .2s;
+  position:relative;overflow:hidden;
+}
+.btn-r::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);transform:translateX(-100%);transition:transform .5s;}
+.btn-r:hover::before{transform:translateX(100%);}
+.btn-r:hover{background:#D41515;box-shadow:0 0 35px rgba(196,16,16,0.5);transform:translateY(-2px);}
+.btn-g{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:12px;letter-spacing:3px;text-transform:uppercase;
+  background:transparent;color:var(--white-dim);
+  border:1px solid rgba(245,240,232,0.18);
+  padding:17px 38px;cursor:none;text-decoration:none;display:inline-block;
+  transition:color .3s,border-color .3s;
+}
+.btn-g:hover{color:var(--white);border-color:rgba(245,240,232,0.45);}
+
+.hero-stats{
+  display:flex;gap:44px;
+  margin-top:52px;padding-top:36px;
+  border-top:1px solid var(--border);
+  opacity:0;animation:fadeUp .9s 1s forwards;
+}
+.stat-n{font-family:'Bebas Neue',sans-serif;font-size:38px;color:var(--white);line-height:1;}
+.stat-n b{color:var(--red);}
+.stat-l{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--white-dim);margin-top:3px;}
+
+.scroll-ind{
+  position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:4px;text-transform:uppercase;
+  color:rgba(245,240,232,0.25);
+  opacity:0;animation:fadeIn 1s 1.5s forwards;
+  z-index:10;
+}
+.scroll-line{width:1px;height:48px;background:linear-gradient(180deg,var(--red),transparent);animation:scrollPulse 2s ease-in-out infinite;}
+@keyframes scrollPulse{0%,100%{transform:scaleY(1);opacity:.7;}50%{transform:scaleY(.7);opacity:.3;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+
+/* DIVIDER */
+.div-line{width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(196,16,16,0.35),rgba(212,168,50,0.25),transparent);}
+
+/* MARQUEE */
+.mq-wrap{
+  padding:36px 0;overflow:hidden;
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  background:rgba(196,16,16,0.03);
+}
+.mq-track{display:flex;gap:52px;animation:mq 22s linear infinite;white-space:nowrap;}
+.mq-item{
+  font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:6px;
+  color:rgba(245,240,232,0.18);flex-shrink:0;
+  display:flex;align-items:center;gap:18px;
+}
+.mq-dot{color:var(--red);font-size:7px;}
+@keyframes mq{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* SECTION COMMON */
+.sec{padding:110px 64px;max-width:1400px;margin:0 auto;}
+.stag{
+  font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:6px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:18px;
+  display:flex;align-items:center;gap:14px;
+}
+.stag::before{content:'';width:44px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));}
+.stitle{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(46px,5.5vw,86px);
+  line-height:.9;letter-spacing:1px;color:var(--white);margin-bottom:22px;
+}
+.stitle .r{color:var(--red);}
+.stitle .g{color:var(--gold);}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(36px);transition:opacity .75s ease,transform .75s ease;}
+.rv.on{opacity:1;transform:translateY(0);}
+.d1{transition-delay:.1s;}.d2{transition-delay:.2s;}.d3{transition-delay:.3s;}.d4{transition-delay:.4s;}
+
+/* STORY */
+#story{padding:110px 0;max-width:100%;}
+.story-in{max-width:1400px;margin:0 auto;padding:0 64px;}
+.story-grid{display:grid;grid-template-columns:5fr 6fr;gap:72px;align-items:start;margin-top:52px;}
+.s-img-wrap{position:relative;}
+.s-img-main{
+  aspect-ratio:3/4;
+  background:linear-gradient(150deg,rgba(196,16,16,0.22) 0%,rgba(8,8,8,.85) 55%,rgba(212,168,50,0.1) 100%);
+  position:relative;overflow:hidden;
+  border:1px solid rgba(245,240,232,0.05);
+}
+.s-img-main::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to bottom,transparent 50%,rgba(8,8,8,.8) 100%);
+}
+.s-img-label{
+  position:absolute;bottom:24px;left:24px;z-index:2;
+  font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);padding:6px 14px;border:1px solid rgba(212,168,50,.25);background:rgba(8,8,8,.7);
+}
+.s-img-badge{
+  position:absolute;top:20px;right:-20px;
+  width:90px;height:90px;border-radius:50%;
+  background:var(--red);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:'Bebas Neue',sans-serif;color:var(--white);
+  font-size:28px;line-height:1;
+  box-shadow:0 0 30px rgba(196,16,16,0.4);
+}
+.s-img-badge span{font-size:9px;letter-spacing:2px;}
+
+.story-body{font-size:16px;font-weight:300;line-height:1.85;color:var(--white-dim);margin-bottom:28px;}
+.story-body strong{color:var(--white);font-weight:500;}
+.story-quote{
+  border-left:2px solid var(--red);padding-left:22px;
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:20px;color:var(--white);line-height:1.55;margin-bottom:40px;
+}
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);}
+.feat-card{
+  background:var(--black);padding:26px 22px;
+  transition:background .3s;
+}
+.feat-card:hover{background:rgba(196,16,16,0.06);}
+.feat-icon{font-size:26px;margin-bottom:10px;}
+.feat-t{font-family:'Barlow Condensed',sans-serif;font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--white);margin-bottom:5px;}
+.feat-d{font-size:13px;color:var(--white-dim);line-height:1.6;}
+
+/* MENU */
+#menu{max-width:1400px;margin:0 auto;}
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:52px;flex-wrap:wrap;}
+.tb{
+  font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--white-dim);background:none;border:none;border-bottom:2px solid transparent;
+  padding:18px 32px;cursor:none;
+  transition:color .3s,border-color .3s;margin-bottom:-1px;
+}
+.tb.a{color:var(--white);border-color:var(--red);}
+.tb:hover{color:var(--white);}
+.mpanel{display:none;}
+.mpanel.a{display:grid;grid-template-columns:1fr 1fr;gap:2px;}
+.mc{
+  display:flex;gap:20px;align-items:center;
+  padding:24px 20px;background:var(--white-faint);
+  border:1px solid transparent;
+  transition:background .3s,border-color .3s,transform .3s;cursor:none;
+}
+.mc:hover{background:rgba(196,16,16,0.07);border-color:rgba(196,16,16,0.18);transform:translateX(3px);}
+.mc-img{width:86px;height:86px;flex-shrink:0;overflow:hidden;}
+.mc-img-in{width:100%;height:100%;transition:transform .4s;}
+.mc:hover .mc-img-in{transform:scale(1.1);}
+.pi{background:radial-gradient(circle,rgba(212,87,10,.5),rgba(196,16,16,.3),rgba(8,8,8,.8));}
+.bu{background:radial-gradient(circle,rgba(170,90,10,.6),rgba(140,50,5,.4),rgba(8,8,8,.8));}
+.pa{background:radial-gradient(circle,rgba(200,155,30,.5),rgba(160,100,15,.3),rgba(8,8,8,.8));}
+.fr{background:radial-gradient(circle,rgba(30,100,180,.45),rgba(15,60,130,.3),rgba(8,8,8,.8));}
+.ch{background:radial-gradient(circle,rgba(160,20,20,.5),rgba(120,10,10,.3),rgba(8,8,8,.8));}
+.es{background:radial-gradient(circle,rgba(180,140,20,.5),rgba(140,100,10,.3),rgba(8,8,8,.8));}
+.mc-info{flex:1;}
+.badge{
+  font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;
+  padding:3px 9px;margin-bottom:7px;display:inline-block;
+}
+.b-best{background:rgba(196,16,16,.18);color:var(--red);border:1px solid rgba(196,16,16,.28);}
+.b-new{background:rgba(212,168,50,.12);color:var(--gold);border:1px solid rgba(212,168,50,.25);}
+.b-pop{background:rgba(245,240,232,.06);color:rgba(245,240,232,.7);border:1px solid rgba(245,240,232,.12);}
+.mc-name{font-family:'Barlow Condensed',sans-serif;font-size:19px;font-weight:700;letter-spacing:1px;color:var(--white);margin-bottom:3px;}
+.mc-desc{font-size:12px;color:var(--white-dim);line-height:1.5;}
+.mc-price{font-family:'Bebas Neue',sans-serif;font-size:27px;color:var(--red);margin-left:auto;flex-shrink:0;white-space:nowrap;}
+.mc-price sub{font-size:13px;vertical-align:super;}
+
+/* NUMBER ROW */
+.num-row{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:var(--border);margin:0;
+}
+.num-block{
+  background:var(--black2);padding:48px 40px;
+  position:relative;overflow:hidden;
+  transition:background .3s;
+}
+.num-block:hover{background:rgba(196,16,16,0.06);}
+.num-block::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--red),transparent);transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.num-block:hover::before{transform:scaleX(1);}
+.nb-n{font-family:'Bebas Neue',sans-serif;font-size:64px;color:var(--white);line-height:1;}
+.nb-n b{color:var(--red);}
+.nb-l{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--white-dim);margin-top:6px;}
+.nb-d{font-size:13px;color:rgba(245,240,232,.35);margin-top:8px;line-height:1.5;}
+
+/* GALLERY */
+#gallery{padding:110px 0;max-width:100%;}
+.gal-in{max-width:1400px;margin:0 auto;padding:0 64px;}
+.gal-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-template-rows:220px 220px 220px;
+  gap:3px;margin-top:52px;
+}
+.gi{position:relative;overflow:hidden;cursor:none;}
+.gi:nth-child(1){grid-column:1/3;grid-row:1/3;}
+.gi:nth-child(6){grid-column:3/5;grid-row:2/4;}
+.gimg{width:100%;height:100%;transition:transform .55s ease;}
+.gi:hover .gimg{transform:scale(1.07);}
+.g1b{background:linear-gradient(135deg,rgba(196,16,16,0.45),rgba(8,8,8,.65),rgba(212,168,50,0.12));}
+.g2b{background:linear-gradient(135deg,rgba(212,87,10,0.4),rgba(8,8,8,.8));}
+.g3b{background:linear-gradient(135deg,rgba(140,60,5,0.5),rgba(8,8,8,.75));}
+.g4b{background:linear-gradient(225deg,rgba(196,16,16,0.3),rgba(8,8,8,.85),rgba(212,168,50,0.1));}
+.g5b{background:linear-gradient(135deg,rgba(180,25,10,0.45),rgba(8,8,8,.6),rgba(212,87,10,0.15));}
+.g6b{background:linear-gradient(135deg,rgba(196,16,16,0.5),rgba(8,8,8,.5),rgba(212,168,50,0.2));}
+.g7b{background:linear-gradient(225deg,rgba(140,100,15,0.45),rgba(8,8,8,.85));}
+.gov{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(8,8,8,.85) 0%,transparent 55%);
+  opacity:0;transition:opacity .4s;
+  display:flex;align-items:flex-end;justify-content:space-between;padding:18px 20px;
+}
+.gi:hover .gov{opacity:1;}
+.glab{font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--white);}
+.gnum{font-family:'Bebas Neue',sans-serif;font-size:32px;color:rgba(245,240,232,0.15);}
+
+/* REVIEWS */
+#reviews{max-width:1400px;margin:0 auto;}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:52px;}
+.rc{
+  background:rgba(245,240,232,0.025);padding:38px 30px;
+  border:1px solid var(--border);
+  transition:background .35s,border-color .35s;position:relative;
+}
+.rc:hover{background:rgba(196,16,16,0.045);border-color:rgba(196,16,16,0.14);}
+.rc::before{
+  content:'"';position:absolute;top:16px;right:22px;
+  font-family:'Playfair Display',serif;font-size:72px;
+  color:rgba(196,16,16,0.09);line-height:1;
+}
+.stars{display:flex;gap:3px;color:var(--gold);font-size:13px;margin-bottom:18px;}
+.rv-txt{font-size:14px;font-weight:300;line-height:1.8;color:var(--white-dim);margin-bottom:26px;font-style:italic;}
+.rvr{display:flex;align-items:center;gap:12px;padding-top:18px;border-top:1px solid var(--border);}
+.av{width:42px;height:42px;border-radius:50%;background:var(--red2);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:var(--white);}
+.rname{font-family:'Barlow Condensed',sans-serif;font-size:14px;letter-spacing:1px;color:var(--white);}
+.rtag{font-size:11px;color:var(--white-dim);}
+.rplt{margin-left:auto;font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);opacity:.55;}
+
+/* DELIVERY */
+#delivery{max-width:100%;padding:0;}
+.del-wrap{
+  background:
+    linear-gradient(135deg,rgba(196,16,16,0.12) 0%,rgba(8,8,8,.97) 45%,rgba(212,168,50,0.07) 100%);
+  border-top:1px solid rgba(196,16,16,0.18);border-bottom:1px solid rgba(196,16,16,0.18);
+  position:relative;overflow:hidden;
+}
+.del-wrap::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(196,16,16,0.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(196,16,16,0.025) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+.del-in{
+  max-width:1400px;margin:0 auto;padding:90px 64px;
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
+  position:relative;z-index:1;
+}
+.del-body{font-size:16px;font-weight:300;line-height:1.8;color:var(--white-dim);margin-bottom:36px;}
+.del-acts{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-wa{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;
+  background:#1B5E20;color:#fff;border:none;padding:17px 28px;cursor:none;text-decoration:none;
+  clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);
+  transition:background .3s,box-shadow .3s;
+}
+.btn-wa:hover{background:#2E7D32;box-shadow:0 0 25px rgba(46,125,50,0.3);}
+.del-cards{display:flex;flex-direction:column;gap:14px;}
+.dcard{
+  display:flex;align-items:center;gap:18px;padding:22px;
+  background:rgba(8,8,8,0.65);border:1px solid var(--border);
+  transition:border-color .3s;
+}
+.dcard:hover{border-color:rgba(196,16,16,0.28);}
+.dicon{
+  width:46px;height:46px;background:rgba(196,16,16,0.12);
+  border:1px solid rgba(196,16,16,0.18);
+  display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;
+}
+.dt{font-family:'Barlow Condensed',sans-serif;font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--white);}
+.ds{font-size:13px;color:var(--white-dim);}
+.open-pill{
+  margin-left:auto;display:inline-flex;align-items:center;gap:6px;
+  padding:4px 10px;background:rgba(46,125,50,.12);border:1px solid rgba(46,125,50,.28);
+  font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;
+  color:#66BB6A;white-space:nowrap;
+}
+.od{width:5px;height:5px;border-radius:50%;background:#66BB6A;animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+
+/* FOOTER */
+footer{background:#030303;padding:70px 64px 36px;border-top:1px solid var(--border);}
+.ft-in{max-width:1400px;margin:0 auto;}
+.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:52px;margin-bottom:52px;}
+.ft-logo-wrap{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.ft-logo-circle{width:44px;height:44px;border-radius:50%;background:var(--white);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:8px;letter-spacing:1.5px;color:var(--black);text-align:center;padding:3px;box-shadow:0 0 0 2px var(--gold);}
+.ft-logo-text{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:4px;color:var(--white);}
+.ft-logo-text span{color:var(--red);}
+.ft-brand p{font-size:13px;font-weight:300;line-height:1.8;color:var(--white-dim);max-width:260px;}
+.ft-soc{display:flex;gap:10px;margin-top:20px;}
+.soc-a{
+  width:38px;height:38px;border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:600;color:var(--white-dim);text-decoration:none;
+  transition:border-color .3s,color .3s,background .3s;
+}
+.soc-a:hover{border-color:var(--red);color:var(--white);background:rgba(196,16,16,.1);}
+.ftc-t{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:20px;}
+.ftl{list-style:none;display:flex;flex-direction:column;gap:11px;}
+.ftl a{font-size:13px;color:var(--white-dim);text-decoration:none;transition:color .3s,padding-left .3s;display:block;}
+.ftl a:hover{color:var(--white);padding-left:8px;}
+.ft-info{display:flex;flex-direction:column;gap:14px;}
+.ii{display:flex;gap:10px;}
+.ii-icon{color:var(--red);font-size:14px;flex-shrink:0;margin-top:1px;}
+.ii-txt{font-size:12px;color:var(--white-dim);line-height:1.7;}
+.ft-bot{
+  padding-top:28px;border-top:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
+}
+.ft-copy{font-size:11px;color:rgba(245,240,232,.25);letter-spacing:.5px;}
+.ft-blinks{display:flex;gap:20px;}
+.ft-blinks a{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,232,.28);text-decoration:none;transition:color .3s;}
+.ft-blinks a:hover{color:var(--white-dim);}
+
+/* PHONE NUMBER HIGHLIGHT */
+.phone-highlight{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:36px;font-weight:700;letter-spacing:4px;
+  color:var(--white);display:inline-block;
+  margin-bottom:8px;
+}
+.phone-highlight span{color:var(--red);}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  nav,.del-in,.sec,.gal-in,.story-in,footer{padding-left:32px;padding-right:32px;}
+  nav{padding-top:18px;padding-bottom:18px;}
+  nav.s{padding-top:12px;padding-bottom:12px;}
+  .hero-content{padding:0 32px;grid-template-columns:1fr;padding-top:90px;}
+  .hero-panel{opacity:.25;width:100%;}
+  .hero-left{min-height:100vh;}
+  .story-grid{grid-template-columns:1fr;gap:44px;}
+  .mpanel.a{grid-template-columns:1fr;}
+  .num-row{grid-template-columns:1fr 1fr;}
+  .gal-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;}
+  .gi:nth-child(1),.gi:nth-child(6){grid-column:auto;grid-row:auto;}
+  .gi{height:200px;}
+  .rev-grid{grid-template-columns:1fr;}
+  .del-in{grid-template-columns:1fr;gap:44px;}
+  .ft-grid{grid-template-columns:1fr 1fr;gap:36px;}
+  .nav-links{display:none;}
+}
+@media(max-width:600px){
+  .hero-title{font-size:58px;}
+  .stitle{font-size:44px;}
+  .feat-grid{grid-template-columns:1fr;}
+  .num-row{grid-template-columns:1fr 1fr;}
+  .ft-grid{grid-template-columns:1fr;}
+  .ft-bot{flex-direction:column;align-items:flex-start;}
+  .hero-stats{gap:20px;}
+  .del-acts{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-r"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo">
+    <div class="logo-circle">DEL<br>BASITO</div>
+    <div class="logo-text">DEL <span>BASITO</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#story">História</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Galeria</a></li>
+    <li><a href="#reviews">Avaliações</a></li>
+    <li><a href="tel:940232123">940 232 123</a></li>
+  </ul>
+  <a href="#delivery" class="nav-cta">Encomendar</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-layer"></div>
+  <div class="hero-grid-layer"></div>
+  <div class="hero-panel">
+    <div class="hero-panel-inner">
+      <div class="hero-watermark">DB</div>
+      <div class="hero-dish">
+        <div class="hero-dish-inner"></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-tag">Restaurante & Pizzaria · Luanda, Angola</div>
+      <h1 class="hero-title">
+        SABOR<br>
+        <span class="red">SEM</span><br>
+        <span class="stroke">LIMITES</span>
+      </h1>
+      <p class="hero-sub">Pizzas artesanais, burgers premium, parmegiana, massas frescas e muito mais. Feito com paixão, entregue com orgulho.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn-r">Ver o Menu</a>
+        <a href="https://wa.me/244940232123" class="btn-g" target="_blank">📱 WhatsApp</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-n"><b>+</b>5K</div>
+          <div class="stat-l">Clientes Felizes</div>
+        </div>
+        <div>
+          <div class="stat-n">24<b>H</b></div>
+          <div class="stat-l">Delivery</div>
+        </div>
+        <div>
+          <div class="stat-n">4.9<b>★</b></div>
+          <div class="stat-l">Avaliação</div>
+        </div>
+        <div>
+          <div class="stat-n"><b>+</b>50</div>
+          <div class="stat-l">Pratos no Menu</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-ind">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mq-wrap">
+  <div class="mq-track" id="mqt">
+    <span class="mq-item">PIZZAS ARTESANAIS <span class="mq-dot">●</span></span>
+    <span class="mq-item">PEIXE FRESCO <span class="mq-dot">●</span></span>
+    <span class="mq-item">BURGERS PREMIUM <span class="mq-dot">●</span></span>
+    <span class="mq-item">PARMEGIANA ESPECIAL <span class="mq-dot">●</span></span>
+    <span class="mq-item">MASSAS FRESCAS <span class="mq-dot">●</span></span>
+    <span class="mq-item">ESFIHAS ARTESANAIS <span class="mq-dot">●</span></span>
+    <span class="mq-item">DELIVERY 24H · 940 232 123 <span class="mq-dot">●</span></span>
+    <span class="mq-item">DEL BASITO LUANDA <span class="mq-dot">●</span></span>
+    <span class="mq-item">PIZZAS ARTESANAIS <span class="mq-dot">●</span></span>
+    <span class="mq-item">PEIXE FRESCO <span class="mq-dot">●</span></span>
+    <span class="mq-item">BURGERS PREMIUM <span class="mq-dot">●</span></span>
+    <span class="mq-item">PARMEGIANA ESPECIAL <span class="mq-dot">●</span></span>
+    <span class="mq-item">MASSAS FRESCAS <span class="mq-dot">●</span></span>
+    <span class="mq-item">ESFIHAS ARTESANAIS <span class="mq-dot">●</span></span>
+    <span class="mq-item">DELIVERY 24H · 940 232 123 <span class="mq-dot">●</span></span>
+    <span class="mq-item">DEL BASITO LUANDA <span class="mq-dot">●</span></span>
+  </div>
+</div>
+
+<div class="div-line"></div>
+
+<!-- STORY -->
+<div id="story">
+  <div class="story-in">
+    <div class="stag rv">A Nossa História</div>
+    <h2 class="stitle rv d1">PAIXÃO EM<br>CADA <span class="r">PRATO</span></h2>
+    <div class="story-grid">
+      <div class="s-img-wrap rv d1">
+        <div class="s-img-main">
+          <div class="s-img-label">Since 2018 · Luanda</div>
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+            <div style="width:65%;height:65%;border-radius:50%;background:radial-gradient(circle,rgba(212,87,10,.28),rgba(196,16,16,.15),transparent);animation:dishFloat 5s ease-in-out infinite;"></div>
+          </div>
+          <div style="position:absolute;bottom:50px;left:30px;z-index:2;">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:72px;color:rgba(245,240,232,0.04);line-height:1;">FOOD</div>
+          </div>
+        </div>
+        <div class="s-img-badge">
+          <span style="font-size:9px;letter-spacing:1px;opacity:.7;">+</span>5K
+          <span>CLIENTES</span>
+        </div>
+      </div>
+      <div class="rv d2" style="display:flex;flex-direction:column;gap:28px;">
+        <p class="story-body">O Del Basito nasceu de uma <strong>obsessão genuína pela boa comida</strong>. Em Luanda, criámos um espaço onde cada prato é preparado com ingredientes frescos, técnica italiana e o calor angolano que nos define.</p>
+        <blockquote class="story-quote">"Do forno à sua mesa — com o mesmo amor de sempre."</blockquote>
+        <p class="story-body">Pizzas com massa artesanal, burgers com carne selecionada, parmegiana feita na hora, peixe fresco todos os dias. <strong>Sem atalhos. Sem compromissos.</strong></p>
+        <div class="feat-grid rv d3">
+          <div class="feat-card">
+            <div class="feat-icon">🍕</div>
+            <div class="feat-t">Pizza Artesanal</div>
+            <div class="feat-d">Massa feita à mão. Molho de tomate caseiro. Forno a alta temperatura.</div>
+          </div>
+          <div class="feat-card">
+            <div class="feat-icon">🐟</div>
+            <div class="feat-t">Peixe Fresco</div>
+            <div class="feat-d">Peixe fresco todos os dias. Grelhado, frito ou no forno — como preferir.</div>
+          </div>
+          <div class="feat-card">
+            <div class="feat-icon">🚀</div>
+            <div class="feat-t">Delivery Expresso</div>
+            <div class="feat-d">Entrega rápida em Luanda. Quente, fresco e com a mesma qualidade do restaurante.</div>
+          </div>
+          <div class="feat-card">
+            <div class="feat-icon">⭐</div>
+            <div class="feat-t">4.9★ Avaliações</div>
+            <div class="feat-d">Milhares de clientes satisfeitos. A qualidade fala por si mesma.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="div-line"></div>
+
+<!-- NUMBERS -->
+<div class="num-row">
+  <div class="num-block rv">
+    <div class="nb-n"><b>+</b>5K</div>
+    <div class="nb-l">Clientes Satisfeitos</div>
+    <div class="nb-d">E a crescer todos os dias em Luanda</div>
+  </div>
+  <div class="num-block rv d1">
+    <div class="nb-n">24<b>H</b></div>
+    <div class="nb-l">Delivery Disponível</div>
+    <div class="nb-d">Entregamos a qualquer hora, todos os dias</div>
+  </div>
+  <div class="num-block rv d2">
+    <div class="nb-n"><b>+</b>50</div>
+    <div class="nb-l">Pratos no Menu</div>
+    <div class="nb-d">Pizzas, burgers, massas, carnes, peixes e mais</div>
+  </div>
+  <div class="num-block rv d3">
+    <div class="nb-n">4.9<b>★</b></div>
+    <div class="nb-l">Avaliação Média</div>
+    <div class="nb-d">Reconhecidos como o melhor de Luanda</div>
+  </div>
+</div>
+
+<div class="div-line"></div>
+
+<!-- MENU -->
+<section id="menu" class="sec">
+  <div class="stag rv">O Nosso Menu</div>
+  <h2 class="stitle rv d1">PARA TODOS<br>OS <span class="r">GOSTOS</span></h2>
+  <div class="tabs rv d2">
+    <button class="tb a" data-tab="pizzas">🍕 Pizzas</button>
+    <button class="tb" data-tab="burgers">🍔 Burgers</button>
+    <button class="tb" data-tab="parmegiana">🍗 Parmegiana</button>
+    <button class="tb" data-tab="massas">🍝 Massas</button>
+    <button class="tb" data-tab="peixe">🐟 Peixe</button>
+    <button class="tb" data-tab="esfihas">🥙 Esfihas</button>
+  </div>
+
+  <div class="mpanel a" id="tab-pizzas">
+    <div class="mc">
+      <div class="mc-img"><div class="mc-img-in pi"></div></div>
+      <div class="mc-info">
+        <span class="badge b-best">Bestseller</span>
+        <div class="mc-name">Pizza Caprese</div>
+        <div class="mc-desc">Molho de tomate, mozzarella, tomate fresco, manjericão, azeite extra virgem</div>
+      </div>
+      <div class="mc-price"><sub>Kz</sub>4.500</div>
+    </div>
+    <div class="mc">
+      <div class="mc-img"><div class="mc-img-in pi"></div></div>
+      <div class="mc-info">
+        <span class="badge b-new">Novo</span>
+        <div class="mc-name">Pizza Camarão</div>
+        <div class="mc-desc">Camarão fresco, creme de alho, mozzarella, salsa, limão, pimenta rosa</div>
+      </div>
+      <div class="mc-price"><sub>Kz</sub>6.200</div>
+    </div>
+    <div class="mc">
+      <div class="mc-img"><div class="mc-img-in pi"></div></div>
+      <div class="mc-info">
+        <span class="badge b-pop">Popular</span>
+        <div class="mc-name">Pizza Del Basito</div>
+        <div class="mc-desc">Molho especial da casa, frango grelhado, bacon, cheddar, cebola caramelizada</div>
+      </div>
+      <div class="mc-price"><sub>Kz</sub>5.800</div>
+    </div>
+    <div class="mc">
+      <div class="mc-img"><div class="mc-img-in pi"></div></div>
+      <div class="mc-info">
+        <div class="mc-name">Pizza Calabresa</div>
+        <div class="mc-desc">Molho de tomate, calabresa fatiada, cebola, mozzarella, orégãos frescos</div>
+      </div>
+      <div class="mc-price"><sub>Kz</sub>4.200</div>
+    </div>
+    <div class="mc">
+      <div class="mc-img"><div class="mc-img-in pi"></div></div>
+      <div class="mc-info">
+        <span class="badge b-best">Bestseller</span>
+        <div class="mc-name">Pizza Portuguesa</div>
+        <div class="mc-desc">Ovo, presunto, cebola, azeitona preta, pimentão, mozzarella</div>
+      </div>
+      <div class="mc-price"><sub>Kz</sub>5.000</div>
+    </div>
+    <div class="mc">
+      <div class="mc-img"><div class="mc-img-in pi"></div></div>
+      <div class="mc-info">
+        <div class="mc-name">Pizza Meia a Meia</div>
+        <div class="mc-desc">Escolhe dois sabores — metade e metade. Qualquer combinação do menu.</div>
+      </div>
+      <div class="mc-price">Ver carta</div>
+    </div>
+  </div>
+
+  <div class="mpanel" id="tab-burgers">
+    <div class="mc">
+      <div class="mc-img"><div class="mc-img-in bu"></div></div>
+      <div class="mc-info">
+        <span class="badge b-best">Bestseller</span>
+        <div class="mc-name">Del Basito Burger</div>
+        <div class="mc-desc">Beef 180g, cheddar, bacon crocante, alface, tomate, pickles, molho da casa</div>
+      </div>
+      <div class="mc-price"><sub>Kz</sub>5.500</div>
+    </div>
+    <div class="mc">
+      <div class="mc-img"><div class="mc-img-in bu"></div></div>
+      <div class="mc-info">
+        <span class="badge b-new">Novo</span>
+        <div class="mc-name">Smash Double</div>
+        <div class="mc-desc">Dois smash patties, queijo americano duplo, cebola crispy, molho especial</div>
+      </div>
+      <div class="mc-price"><sub>Kz</sub>7.200</div>
+    </div>
+    <div class="mc">
+      <div class="mc-img"><div class="mc-img-in bu"></div></div>
+      <div class="mc-info">
+        <span class="badge b-pop">Popular</span>
+        <div class="mc-name">Frango Crocante</div>
+        <div class="mc-desc">Peito de frango empanado crocante, coleslaw, pickles de jalapeño, maionese</div>
+      </div>
+      <div class="mc-price"><sub>Kz</sub>4.800</div>
+    </div>
+    <div class="mc">
+      <div class="mc-img"><div class="mc-img-in bu"></div></div>
+      <div class="mc-info">
+        <div class="mc-name">Classic Angus</div>
+        <div class="mc-desc">Angus 200g, queijo suíço, alface americana, tomate, ketchup artesanal</div>
+      </div>
+      <div class="mc-price"><sub>Kz</sub>6.000</div>
+    </div>
+  </div>
+
+  <div class="mpanel" id="tab-parmegiana">
+    <div class="mc">
+      <div class="mc-img"><div class="mc-img-in ch"></div></div>
+      <div class="mc-info">
+        <span class="badge b-best">Bestseller</span>
+        <div class="mc-name">Parmegiana de Frango</div>
+        <div class="mc-desc">Peito de frango empanado, molho de tomate, mozzarella gratinada, acompanhamentos</div>
+      </div>
+      <div class="mc-price"><sub>Kz</sub>6.500</div>
+    </div>
+    <div class="mc">
+      <div class="mc-img"><div class="mc-img-in ch"></div></div>
+      <div class="mc-info">
+        <span class="badge b-pop">Popular</span>
+        <div class="mc-name">Parmegiana de Carne</div>
+        <div class="mc-desc">Bife de vitela empanado, molho à parmegiana, queijo gratinado, arroz e batata</div>
+      </div>
+      <div class="mc-price"><sub>Kz</sub>7.800</div>
+    </div>
+    <div class="mc">
+      <div class="mc-img"><div class="mc-img-in ch"></div></div>
+      <div class="mc-info">
+        <span class="badge b-new">Novo</span>
+        <div class="mc-name">Parmegiana de Camarão</div>
+        <div class="mc-desc">Camarão jumbo empanado, molho rosé, mozzarella, manjericão fresco</div>
+      </div>
+      <div class="mc-price"><sub>Kz</sub>9.200</div>
+    </div>
+    <div class="mc">
+      <div class="mc-img"><div class="mc-img-in ch"></div></div>
+      <div class="mc-info">
+        <div class="mc-name">Combinado do Chef</div>
+        <div class="mc-desc">Frango + carne em parmegiana dupla, dois molhos, batata gratinada</div>
+      </div>
+      <div class="mc-price"><sub>Kz</sub>11.500</div>
+    </div>
+  </div>
+
+  <div class="mpanel" id="tab-massas">
+    <div class="mc">
+      <div class="mc-img"><div class="mc-img-in pa"></div></div>
+      <div class="mc-info">
+        <span class="badge b-best">Bestseller</span>
+        <div class="mc-name">Spaghetti Bolognese</div>
+        <div class="mc-desc">Massa fresca, ragù de carne ao vinho tinto, parmesão, manjericão fresco</div>
+      </div>
+      <div class="mc-price"><sub>Kz</sub>5.800</div>
+    </div>
+    <div class="mc">
+      <div class="mc-img"><div class="mc-img-in pa"></div></div>
+      <div class="mc-info">
+        <span class="badge b-new">Novo</span>
+        <div class="mc-name">Fettuccine Camarão</div>
+        <div class="mc-desc">Fettuccine fresco, camarão salteado, creme de tomate, alho, vinho branco</div>
+      </div>
+      <div class="mc-price"><sub>Kz</sub>7.200</div>
+    </div>
+    <div class="mc">
+      <div class="mc-img"><div class="mc-img-in pa"></div></div>
+      <div class="mc-info">
+        <span class="badge b-pop">Popular</span>
+        <div class="mc-name">Carbonara Clássica</div>
+        <div class="mc-desc">Spaghetti, guanciale, ovo, pecorino romano, pimenta preta moída na hora</div>
+      </div>
+      <div class="mc-price"><sub>Kz</sub>6.000</div>
+    </div>
+    <div class="mc">
+      <div class="mc-img"><div class="mc-img-in pa"></div></div>
+      <div class="mc-info">
+        <div class="mc-name">Lasanha da Casa</div>
+        <div class="mc-desc">Lasanha de forno, camadas de carne, béchamel caseiro, mozzarella gratinada</div>
+      </div>
+      <div class="mc-price"><sub>Kz</sub>6.800</div>
+    </div>
+  </div>
+
+  <div class="mpanel" id="tab-peixe">
+    <div class="mc">
+      <div class="mc-img"><div class="mc-img-in fr"></div></div>
+      <div class="mc-info">
+        <span class="badge b-best">Bestseller</span>
+        <div class="mc-name">Peixe Grelhado</div>
+        <div class="mc-desc">Peixe fresco do dia grelhado, limão, azeite, ervas aromáticas, guarnição</div>
+      </div>
+      <div class="mc-price"><sub>Kz</sub>8.500</div>
+    </div>
+    <div class="mc">
+      <div class="mc-img"><div class="mc-img-in fr"></div></div>
+      <div class="mc-info">
+        <span class="badge b-pop">Popular</span>
+        <div class="mc-name">Peixe Frito Crocante</div>
+        <div class="mc-desc">Peixe fresco empanado em farinha temperada, frito dourado, tartar caseiro</div>
+      </div>
+      <div class="mc-price"><sub>Kz</sub>7.800</div>
+    </div>
+    <div class="mc">
+      <div class="mc-img"><div class="mc-img-in fr"></div></div>
+      <div class="mc-info">
+        <span class="badge b-new">Novo</span>
+        <div class="mc-name">Peixe ao Forno</div>
+        <div class="mc-desc">Peixe inteiro ao forno com legumes, batata rústica, molho de manteiga e ervas</div>
+      </div>
+      <div class="mc-price"><sub>Kz</sub>9.500</div>
+    </div>
+    <div class="mc">
+      <div class="mc-img"><div class="mc-img-in fr"></div></div>
+      <div class="mc-info">
+        <div class="mc-name">Camarão Grelhado</div>
+        <div class="mc-desc">Camarão jumbo grelhado, manteiga de alho e limão, arroz branco, salada</div>
+      </div>
+      <div class="mc-price"><sub>Kz</sub>11.000</div>
+    </div>
+  </div>
+
+  <div class="mpanel" id="tab-esfihas">
+    <div class="mc">
+      <div class="mc-img"><div class="mc-img-in es"></div></div>
+      <div class="mc-info">
+        <span class="badge b-best">Bestseller</span>
+        <div class="mc-name">Esfiha de Carne</div>
+        <div class="mc-desc">Massa artesanal, carne temperada, tomate, cebola, temperos especiais da casa</div>
+      </div>
+      <div class="mc-price"><sub>Kz</sub>1.200</div>
+    </div>
+    <div class="mc">
+      <div class="mc-img"><div class="mc-img-in es"></div></div>
+      <div class="mc-info">
+        <span class="badge b-pop">Popular</span>
+        <div class="mc-name">Esfiha de Frango</div>
+        <div class="mc-desc">Frango desfiado, catupiry, milho, azeitona, massa macia artesanal</div>
+      </div>
+      <div class="mc-price"><sub>Kz</sub>1.200</div>
+    </div>
+    <div class="mc">
+      <div class="mc-img"><div class="mc-img-in es"></div></div>
+      <div class="mc-info">
+        <span class="badge b-new">Novo</span>
+        <div class="mc-name">Esfiha de Queijo</div>
+        <div class="mc-desc">Mozzarella, requeijão, tomate, orégãos — simples e irresistível</div>
+      </div>
+      <div class="mc-price"><sub>Kz</sub>1.000</div>
+    </div>
+    <div class="mc">
+      <div class="mc-img"><div class="mc-img-in es"></div></div>
+      <div class="mc-info">
+        <div class="mc-name">Combo Esfihas (6 un)</div>
+        <div class="mc-desc">6 esfihas à escolha — sabores à sua preferência. Perfeito para partilhar.</div>
+      </div>
+      <div class="mc-price"><sub>Kz</sub>6.500</div>
+    </div>
+  </div>
+</section>
+
+<div class="div-line"></div>
+
+<!-- GALLERY -->
+<div id="gallery">
+  <div class="gal-in">
+    <div class="stag rv">Galeria</div>
+    <h2 class="stitle rv d1">A NOSSA<br><span class="r">COZINHA</span> EM FOCO</h2>
+    <div class="gal-grid rv d2">
+      <div class="gi g1b" data-label="Pizzas Artesanais">
+        <div class="gimg g1b"></div>
+        <div class="gov"><span class="glab">Pizzas Artesanais</span><span class="gnum">01</span></div>
+      </div>
+      <div class="gi g2b" data-label="Peixe Fresco">
+        <div class="gimg g2b"></div>
+        <div class="gov"><span class="glab">Peixe Fresco</span><span class="gnum">02</span></div>
+      </div>
+      <div class="gi g3b" data-label="Smash Burgers">
+        <div class="gimg g3b"></div>
+        <div class="gov"><span class="glab">Smash Burgers</span><span class="gnum">03</span></div>
+      </div>
+      <div class="gi g4b" data-label="Esfihas">
+        <div class="gimg g4b"></div>
+        <div class="gov"><span class="glab">Esfihas da Casa</span><span class="gnum">04</span></div>
+      </div>
+      <div class="gi g5b" data-label="Parmegiana">
+        <div class="gimg g5b"></div>
+        <div class="gov"><span class="glab">Parmegiana</span><span class="gnum">05</span></div>
+      </div>
+      <div class="gi g6b" data-label="Massas">
+        <div class="gimg g6b"></div>
+        <div class="gov"><span class="glab">Massas Frescas</span><span class="gnum">06</span></div>
+      </div>
+      <div class="gi g7b" data-label="Ambiente">
+        <div class="gimg g7b"></div>
+        <div class="gov"><span class="glab">O Nosso Espaço</span><span class="gnum">07</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="div-line"></div>
+
+<!-- REVIEWS -->
+<section id="reviews" class="sec">
+  <div class="stag rv">O Que Dizem</div>
+  <h2 class="stitle rv d1">CLIENTES<br><span class="r">REAIS.</span> HISTÓRIAS <span class="g">REAIS.</span></h2>
+  <div class="rev-grid">
+    <div class="rc rv">
+      <div class="stars">★★★★★</div>
+      <p class="rv-txt">"A melhor pizza de Luanda, sem dúvida. Peço delivery toda semana e a pizza chega sempre quente e perfeita. O Del Basito é mesmo diferente de tudo o que existe aqui."</p>
+      <div class="rvr">
+        <div class="av">KM</div>
+        <div><div class="rname">Kwame Mensah</div><div class="rtag">Luanda · Cliente frequente</div></div>
+        <div class="rplt">Google ★</div>
+      </div>
+    </div>
+    <div class="rc rv d1">
+      <div class="stars">★★★★★</div>
+      <p class="rv-txt">"A parmegiana é incrível. Provei em vários restaurantes mas aqui é outro nível. O atendimento é excelente e o delivery chegou em menos de 30 minutos. Recomendo a 100%!"</p>
+      <div class="rvr">
+        <div class="av">AL</div>
+        <div><div class="rname">Ana Lima</div><div class="rtag">Miramar · Empresária</div></div>
+        <div class="rplt">Google ★</div>
+      </div>
+    </div>
+    <div class="rc rv d2">
+      <div class="stars">★★★★★</div>
+      <p class="rv-txt">"Peixe fresco todos os dias — isso é o que faz a diferença. Grelhado na perfeição. O ambiente é moderno, a comida é excelente. Del Basito é o meu restaurante favorito em Luanda."</p>
+      <div class="rvr">
+        <div class="av">DF</div>
+        <div><div class="rname">Diogo Ferreira</div><div class="rtag">Talatona · Food Lover</div></div>
+        <div class="rplt">Instagram</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="div-line"></div>
+
+<!-- DELIVERY / CONTACT -->
+<div id="delivery">
+  <div class="del-wrap">
+    <div class="del-in">
+      <div>
+        <div class="stag rv">Delivery & Contacto</div>
+        <h2 class="stitle rv d1">FOME<br>AGORA? <span class="r">LIGA!</span></h2>
+        <div class="phone-highlight rv d2"><span>940</span> 232 123</div>
+        <p class="del-body rv d2">Delivery disponível 24 horas por dia. Ou visita-nos pessoalmente — teremos o prazer de te receber.</p>
+        <div class="del-acts rv d3">
+          <a href="https://wa.me/244940232123" class="btn-wa" target="_blank">
+            <span>📱</span> WhatsApp Pedido
+          </a>
+          <a href="tel:940232123" class="btn-r">📞 Ligar Agora</a>
+        </div>
+      </div>
+      <div class="del-cards">
+        <div class="dcard rv">
+          <div class="dicon">🕐</div>
+          <div><div class="dt">Horário</div><div class="ds">Segunda a Domingo · 11:00 — 02:00</div></div>
+          <div class="open-pill"><div class="od"></div>Aberto</div>
+        </div>
+        <div class="dcard rv d1">
+          <div class="dicon">📍</div>
+          <div><div class="dt">Localização</div><div class="ds">Luanda, Angola · Contacte-nos para morada</div></div>
+        </div>
+        <div class="dcard rv d2">
+          <div class="dicon">🚀</div>
+          <div><div class="dt">Delivery Express</div><div class="ds">Entrega rápida · Quente e perfeito</div></div>
+        </div>
+        <div class="dcard rv d3">
+          <div class="dicon">📸</div>
+          <div><div class="dt">Instagram</div><div class="ds">@delbasitoresto · +258 publicações</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-in">
+    <div class="ft-grid">
+      <div class="ft-brand">
+        <div class="ft-logo-wrap">
+          <div class="ft-logo-circle">DEL<br>BASITO</div>
+          <div class="ft-logo-text">DEL <span>BASITO</span></div>
+        </div>
+        <p>Restaurante & Pizzaria em Luanda. Pizzas artesanais, parmegiana, burgers, massas, peixe fresco e muito mais.</p>
+        <div class="ft-soc">
+          <a href="#" class="soc-a">ig</a>
+          <a href="#" class="soc-a">fb</a>
+          <a href="https://wa.me/244940232123" class="soc-a" target="_blank">wa</a>
+        </div>
+      </div>
+      <div>
+        <div class="ftc-t">Menu</div>
+        <ul class="ftl">
+          <li><a href="#menu">Pizzas Artesanais</a></li>
+          <li><a href="#menu">Burgers Premium</a></li>
+          <li><a href="#menu">Parmegiana</a></li>
+          <li><a href="#menu">Massas Frescas</a></li>
+          <li><a href="#menu">Peixe Fresco</a></li>
+          <li><a href="#menu">Esfihas</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ftc-t">Restaurante</div>
+        <ul class="ftl">
+          <li><a href="#story">A Nossa História</a></li>
+          <li><a href="#gallery">Galeria</a></li>
+          <li><a href="#reviews">Avaliações</a></li>
+          <li><a href="#delivery">Delivery</a></li>
+          <li><a href="https://instagram.com/delbasitoresto" target="_blank">Instagram</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ftc-t">Contactos</div>
+        <div class="ft-info">
+          <div class="ii"><div class="ii-icon">📞</div><div class="ii-txt">940 232 123<br><span style="opacity:.6;font-size:11px;">WhatsApp disponível</span></div></div>
+          <div class="ii"><div class="ii-icon">📸</div><div class="ii-txt">@delbasitoresto<br><span style="opacity:.6;font-size:11px;">+258 publicações · Instagram</span></div></div>
+          <div class="ii"><div class="ii-icon">🕐</div><div class="ii-txt">Seg — Dom · 11:00 — 02:00</div></div>
+          <div class="ii"><div class="ii-icon">📍</div><div class="ii-txt">Luanda, Angola</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <div class="ft-copy">© 2025 Del Basito Restaurante & Pizzaria. Todos os direitos reservados.</div>
+      <div class="ft-blinks">
+        <a href="#">Privacidade</a>
+        <a href="#">Termos</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Custom cursor
+const cur = document.getElementById('cur');
+const curR = document.getElementById('cur-r');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+(function tick(){
+  cur.style.cssText=`left:${mx}px;top:${my}px`;
+  rx+=(mx-rx)*.13;ry+=(my-ry)*.13;
+  curR.style.cssText=`left:${rx}px;top:${ry}px`;
+  requestAnimationFrame(tick);
+})();
+document.querySelectorAll('a,button,.mc,.dcard,.gi,.num-block,.rc').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.cssText+=';width:14px;height:14px;';curR.style.cssText+=';width:52px;height:52px;';});
+  el.addEventListener('mouseleave',()=>{cur.style.cssText+=';width:8px;height:8px;';curR.style.cssText+=';width:32px;height:32px;';});
+});
+
+// Navbar
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('s',scrollY>70),{passive:true});
+
+// Reveal
+const rvEls=document.querySelectorAll('.rv');
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on');}),{threshold:.1});
+rvEls.forEach(el=>obs.observe(el));
+
+// Tabs
+document.querySelectorAll('.tb').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tb').forEach(b=>b.classList.remove('a'));
+    document.querySelectorAll('.mpanel').forEach(p=>p.classList.remove('a'));
+    btn.classList.add('a');
+    document.getElementById('tab-'+btn.dataset.tab).classList.add('a');
+  });
+});
+
+// Parallax
+window.addEventListener('scroll',()=>{
+  const s=scrollY;
+  const layer=document.querySelector('.hero-bg-layer');
+  if(layer)layer.style.transform=`translateY(${s*.25}px)`;
+},{passive:true});
+</script>
+</body>
+</html>
